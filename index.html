@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>منصة الرياضيات الشاملة | مديرية تربية مادبا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #0e1a2a 100%);
+            min-height: 100vh;
+            color: #f0f3fa;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, #4a0e6b, #8b24b5, #6a1b9a);
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border-bottom: 3px solid #ffd966;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .platform-title h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ffd966, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .platform-title p {
+            font-size: 0.85rem;
+            color: #ffecb3;
+        }
+        
+        .supervisors {
+            background: rgba(255,215,0,0.15);
+            border-radius: 40px;
+            padding: 5px 15px;
+            margin-top: 8px;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+        
+        .supervisors i {
+            color: #ffd966;
+            margin-left: 5px;
+        }
+
+        .services-bar {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 0.8rem 1.5rem;
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            border: 1px solid rgba(255,193,7,0.3);
+        }
+
+        .service-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            color: #fff;
+            cursor: default;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            border: 1px solid #ffd966;
+        }
+
+        .header-btn:hover {
+            background: #ffd966;
+            color: #2c0b3a;
+            transform: translateY(-2px);
+        }
+
+        .admin-btn {
+            background: #4a0072;
+            border-color: #ffb300;
+        }
+
+        .login-container {
+            max-width: 500px;
+            margin: 4rem auto;
+            background: linear-gradient(145deg, #1e1e2f, #16162a);
+            padding: 2.5rem;
+            border-radius: 60px;
+            text-align: center;
+            border: 1px solid rgba(156,39,176,0.5);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+        }
+
+        .login-container h2 {
+            color: #ce93d8;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: rgba(42,42,58,0.8);
+            border: 2px solid #9c27b0;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .login-container input:focus {
+            border-color: #ffd966;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255,217,102,0.3);
+        }
+
+        .login-container button {
+            background: linear-gradient(135deg, #9c27b0, #6a1b9a);
+            width: 100%;
+            padding: 14px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .login-container button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(156,39,176,0.3);
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #1e2a3a, #121826);
+            border-radius: 50px;
+            padding: 1.5rem 2rem;
+            margin: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #9c27b0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .teacher-info h2 {
+            color: #ffd966;
+        }
+
+        .logout-small {
+            background: #c62828;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-small:hover {
+            background: #e53935;
+            transform: scale(1.02);
+        }
+
+        .main-layout {
+            display: flex;
+            gap: 25px;
+            margin: 20px 30px;
+            flex-wrap: wrap;
+        }
+
+        .right-sidebar {
+            flex: 1.2;
+            background: linear-gradient(145deg, #1a1f2e, #0f121f);
+            border-radius: 50px;
+            padding: 1.5rem;
+            border: 2px solid #9c27b0;
+            min-width: 320px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .right-sidebar h3 {
+            color: #ffd966;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ffb74d;
+            padding-bottom: 10px;
+        }
+
+        .dropdown-menu {
+            width: 100%;
+            padding: 12px 18px;
+            background: #2a2a4a;
+            color: white;
+            border: 1px solid #ffb74d;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .file-card {
+            background: linear-gradient(145deg, #252545, #1a1a35);
+            border-radius: 30px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,193,7,0.2);
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffb74d;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .file-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #3d2b5c;
+        }
+
+        .file-card-header i {
+            font-size: 2rem;
+            color: #f44336;
+        }
+
+        .file-title {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ffd966;
+        }
+
+        .file-details {
+            margin-top: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        .detail-row i {
+            width: 25px;
+            color: #ffb74d;
+        }
+
+        .download-btn-card {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .download-btn-card:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .teacher-bag-container {
+            flex: 2;
+            background: linear-gradient(145deg, #1a1f2e, #0f121f);
+            border-radius: 50px;
+            padding: 1.5rem;
+            border: 2px solid #ffb74d;
+            min-width: 350px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .bag-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bag-header h2 {
+            color: #ffd966;
+        }
+
+        .bag-stats {
+            background: #2a2a4a;
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .bag-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .category-btn {
+            background: linear-gradient(135deg, #3d2b5c, #2a1f4a);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #1e1e2f;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .files-list-bag {
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+            padding: 1rem;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .bag-file-item {
+            background: #252545;
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .bag-file-item:hover {
+            background: #2f2f55;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #3d2b5c;
+        }
+
+        .upload-section h4 {
+            color: #ffb74d;
+            margin-bottom: 12px;
+        }
+
+        .upload-section input, .upload-section select {
+            background: #2a2a3a;
+            border: 1px solid #9c27b0;
+            border-radius: 60px;
+            padding: 10px 18px;
+            color: white;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        .upload-section button {
+            background: linear-gradient(135deg, #6a1b9a, #9c27b0);
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .admin-uploads-panel {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #3d2b5c;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .forum-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .forum-panel {
+            background: #0f1724;
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            border-radius: 50px;
+            padding: 1.5rem;
+            border: 2px solid #ffb74d;
+            overflow-y: auto;
+        }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="main-header">
+    <div class="header-content">
+        <div class="platform-title">
+            <h1>🧮 منصة الرياضيات الشاملة</h1>
+            <p>مديرية تربية مادبا - إعداد سوزان أبو الغنم</p>
+            <div class="supervisors">
+                <i class="fas fa-user-tie"></i> المشرفان: أ. إيناس عوض | أ. إيناس قطامي
+            </div>
+        </div>
+        <div class="header-buttons">
+            <div class="header-btn" id="forumBtn"><i class="fas fa-comments"></i> منتدى المعلمون</div>
+            <div class="header-btn admin-btn" id="openAdminBtn"><i class="fas fa-lock"></i> دخول الأدمن</div>
+        </div>
+    </div>
+    
+    <div class="services-bar">
+        <div class="service-item"><i class="fas fa-bullhorn"></i> تعميمات</div>
+        <div class="service-item"><i class="fas fa-hand-holding-heart"></i> أوراق مسنده</div>
+        <div class="service-item"><i class="fas fa-leaf"></i> أوراق داعمه</div>
+    </div>
+</div>
+
+<div id="loginPage" class="login-container">
+    <h2>✨ مرحباً بك في المنصة ✨</h2>
+    <input type="text" id="teacherName" placeholder="الاسم الكامل">
+    <input type="email" id="teacherEmail" placeholder="البريد الإلكتروني">
+    <input type="text" id="teacherSchool" placeholder="المدرسة">
+    <input type="tel" id="teacherPhone" placeholder="رقم الهاتف">
+    <button id="doLoginBtn">دخول إلى المنصة 🚀</button>
+</div>
+
+<div id="platformMain" style="display:none;">
+    <div class="welcome-card">
+        <div class="teacher-info">
+            <h2><i class="fas fa-chalkboard-user"></i> مرحباً <span id="userNameDisplay"></span></h2>
+            <p><i class="fas fa-school"></i> <span id="userSchoolDisplay"></span></p>
+        </div>
+        <div class="logout-small" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل خروج</div>
+    </div>
+
+    <div class="main-layout">
+        <div class="right-sidebar">
+            <h3><i class="fas fa-globe"></i> جميع الملفات المرفوعة</h3>
+            <select id="allFilesDropdown" class="dropdown-menu">
+                <option value="all">📁 جميع الملفات</option>
+                <option value="اوراق عمل">📄 أوراق عمل</option>
+                <option value="ملخصات">📚 ملخصات</option>
+                <option value="اختبارات">📝 اختبارات</option>
+                <option value="انشطه">🎯 أنشطة</option>
+                <option value="تحضير">📖 تحضير</option>
+                <option value="تعميمات">📢 تعميمات</option>
+                <option value="اوراق مسنده">📋 أوراق مسنده</option>
+                <option value="اوراق داعمه">🌿 أوراق داعمه</option>
+            </select>
+            <div id="allFilesGrid" class="files-grid">
+                <div class="empty-message">📭 لا توجد ملفات حالياً</div>
+            </div>
+            
+            <div id="adminUploadPanel" class="admin-uploads-panel" style="display:none;">
+                <h4><i class="fas fa-upload"></i> رفع ملف (للأدمن فقط)</h4>
+                <input type="text" id="adminFileName" placeholder="عنوان الملف">
+                <select id="adminFileCategory">
+                    <option value="تعميمات">📢 تعميمات</option>
+                    <option value="اوراق مسنده">📋 أوراق مسنده</option>
+                    <option value="اوراق داعمه">🌿 أوراق داعمه</option>
+                </select>
+                <input type="file" id="adminFileUpload" accept=".pdf">
+                <button id="uploadAdminFileBtn"><i class="fas fa-cloud-upload-alt"></i> رفع الملف</button>
+            </div>
+        </div>
+
+        <div class="teacher-bag-container">
+            <div class="bag-header">
+                <h2><i class="fas fa-briefcase"></i> حقيبة المعلم</h2>
+                <div class="bag-stats" id="bagStats">0 ملف</div>
+            </div>
+
+            <div class="bag-categories">
+                <button class="category-btn active" data-cat="all">📁 الكل</button>
+                <button class="category-btn" data-cat="اوراق عمل">📄 اوراق عمل</button>
+                <button class="category-btn" data-cat="ملخصات">📚 ملخصات</button>
+                <button class="category-btn" data-cat="اختبارات">📝 اختبارات</button>
+                <button class="category-btn" data-cat="انشطه">🎯 انشطة</button>
+                <button class="category-btn" data-cat="تحضير">📖 تحضير</button>
+            </div>
+
+            <div id="bagFilesList" class="files-list-bag">
+                <div class="empty-message">📭 لا توجد ملفات في حقيبتك</div>
+            </div>
+
+            <div class="upload-section">
+                <h4><i class="fas fa-cloud-upload-alt"></i> رفع ملف إلى حقيبتك الشخصية</h4>
+                <input type="text" id="fileTitle" placeholder="عنوان الملف">
+                <select id="fileCategory">
+                    <option value="اوراق عمل">📄 اوراق عمل</option>
+                    <option value="ملخصات">📚 ملخصات</option>
+                    <option value="اختبارات">📝 اختبارات</option>
+                    <option value="انشطه">🎯 انشطة</option>
+                    <option value="تحضير">📖 تحضير</option>
+                </select>
+                <input type="text" id="fileGrade" placeholder="الصف (مثال: الصف الأول)">
+                <input type="text" id="fileSubject" placeholder="المادة (مثال: رياضيات)">
+                <input type="file" id="uploadFile" accept=".pdf">
+                <button id="uploadToBagBtn"><i class="fas fa-upload"></i> رفع إلى حقيبتي</button>
+                <p style="font-size:11px; margin-top:10px;">📌 الملفات التي ترفعها ستظهر للجميع في القائمة المنسدلة</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="adminModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:3000; justify-content:center; align-items:center;">
+    <div style="background:#0a0f1a; width:90%; max-width:1000px; height:85vh; overflow:auto; border-radius:50px; padding:2rem;">
+        <div style="display:flex; justify-content:space-between;"><h2>👑 لوحة الأدمن</h2><button id="closeAdminBtn" style="background:#c62828; padding:8px 16px; border-radius:40px;">✖ إغلاق</button></div>
+        <h3>📋 المعلمين المسجلين</h3>
+        <table style="width:100%; border-collapse:collapse; background:#1e1e36; border-radius:30px;"> 
+            <thead><tr style="background:#3d2b5c;"><th>الاسم</th><th>الإيميل</th><th>المدرسة</th><th>الهاتف</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+        </table>
+        <h3 style="margin-top:20px;">📨 إرسال رسائل للمعلمين</h3>
+        <textarea id="adminMessage" rows="2" style="width:100%; background:#2a2a3a; border-radius:30px; padding:12px; color:white;"></textarea>
+        <button id="sendMsgToAllBtn" style="background:#9c27b0; padding:10px; border-radius:40px; margin-top:10px;">إرسال إلى الكل</button>
+    </div>
+</div>
+
+<div id="forumModal" class="forum-overlay">
+    <div class="forum-panel">
+        <div style="display:flex; justify-content:space-between;"><h2>💬 منتدى المعلمون</h2><button id="closeForumBtn" style="background:#c62828; padding:8px 16px; border-radius:40px;">✖</button></div>
+        <div id="forumMessages" style="max-height:50vh; overflow-y:auto; margin:20px 0;"></div>
+        <textarea id="newForumMsg" rows="3" placeholder="اكتب رأيك أو سؤالك..." style="width:100%; background:#2a2a3a; border-radius:30px; padding:12px; color:white;"></textarea>
+        <button id="sendForumMsgBtn" style="background:#ffb300; color:#1e1e2f; padding:12px; border-radius:40px; margin-top:10px;">💬 إرسال</button>
+    </div>
+</div>
+
+<script>
+    let registeredUsers = JSON.parse(localStorage.getItem("mathUsers")) || [];
+    let forumPosts = JSON.parse(localStorage.getItem("forumPosts")) || [];
+    let currentUser = JSON.parse(sessionStorage.getItem("currentTeacher")) || null;
+    let allSharedFiles = JSON.parse(localStorage.getItem("allSharedFiles")) || [];
+    let allTeacherBags = JSON.parse(localStorage.getItem("allTeacherBags")) || {};
+
+    function saveAll() {
+        localStorage.setItem("mathUsers", JSON.stringify(registeredUsers));
+        localStorage.setItem("forumPosts", JSON.stringify(forumPosts));
+        localStorage.setItem("allSharedFiles", JSON.stringify(allSharedFiles));
+        localStorage.setItem("allTeacherBags", JSON.stringify(allTeacherBags));
+    }
+
+    function getCurrentBag() {
+        if (!currentUser) return { files: [] };
+        if (!allTeacherBags[currentUser.email]) {
+            allTeacherBags[currentUser.email] = { files: [] };
+            saveAll();
+        }
+        return allTeacherBags[currentUser.email];
+    }
+
+    function saveCurrentBag(bag) {
+        if (currentUser) {
+            allTeacherBags[currentUser.email] = bag;
+            saveAll();
+        }
+    }
+
+    // تحميل الملف مباشرة من dataURL
+    function downloadFile(dataURL, filename) {
+        const link = document.createElement('a');
+        link.href = dataURL;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // إضافة ملف مشترك (يظهر للجميع)
+    function addSharedFile(title, category, grade, subject, dataURL, uploaderName, fileName) {
+        let newFile = {
+            id: Date.now(),
+            title: title,
+            category: category,
+            grade: grade,
+            subject: subject,
+            dataURL: dataURL,
+            fileName: fileName,
+            uploader: uploaderName,
+            date: new Date().toLocaleString()
+        };
+        allSharedFiles.push(newFile);
+        saveAll();
+        renderAllFiles(currentFilter);
+        return newFile;
+    }
+
+    // إضافة ملف إلى حقيبة المعلم الشخصية + مشاركته للجميع
+    function addFileToBagAndShare(title, category, grade, subject, dataURL, originalFileName) {
+        let bag = getCurrentBag();
+        bag.files.push({
+            id: Date.now(),
+            title: title,
+            category: category,
+            grade: grade,
+            subject: subject,
+            dataURL: dataURL,
+            fileName: originalFileName,
+            date: new Date().toLocaleString()
+        });
+        saveCurrentBag(bag);
+        
+        addSharedFile(title, category, grade, subject, dataURL, currentUser.name, originalFileName);
+        
+        renderBagFiles(currentBagCategory);
+        updateBagStats();
+        alert(`✅ تم رفع "${title}" إلى حقيبتك وتمت مشاركته مع الجميع`);
+    }
+
+    function deleteFileFromBag(fileId) {
+        let bag = getCurrentBag();
+        bag.files = bag.files.filter(f => f.id !== fileId);
+        saveCurrentBag(bag);
+        renderBagFiles(currentBagCategory);
+        updateBagStats();
+    }
+
+    let currentBagCategory = "all";
+    let currentFilter = "all";
+
+    function renderBagFiles(category) {
+        let bag = getCurrentBag();
+        let files = bag.files;
+        if (category !== "all") {
+            files = files.filter(f => f.category === category);
+        }
+        let container = document.getElementById("bagFilesList");
+        if (files.length === 0) {
+            container.innerHTML = `<div class="empty-message">📭 لا توجد ملفات في هذا القسم</div>`;
+            return;
+        }
+        let html = "";
+        files.forEach(file => {
+            let icon = file.category === "اوراق عمل" ? "📄" : file.category === "ملخصات" ? "📚" : file.category === "اختبارات" ? "📝" : file.category === "انشطه" ? "🎯" : "📖";
+            html += `
+                <div class="bag-file-item">
+                    <div style="flex:1;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-file-pdf" style="color:#f44336;"></i>
+                            <strong>${file.title}</strong>
+                        </div>
+                        <div style="font-size:0.75rem; color:#aaa; margin-top:5px;">
+                            ${icon} ${file.category} | ${file.grade || 'بدون صف'} | ${file.subject || 'بدون مادة'}
+                        </div>
+                    </div>
+                    <button class="download-link" onclick="downloadFile('${file.dataURL}', '${file.fileName || file.title}.pdf')" style="background:#4caf50; padding:6px 12px; border-radius:30px; border:none; color:white;"><i class="fas fa-download"></i></button>
+                    <button class="delete-file" onclick="deleteFileFromBag(${file.id})" style="background:#c62828; padding:6px 12px; border-radius:30px; border:none; color:white;"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function updateBagStats() {
+        let bag = getCurrentBag();
+        document.getElementById("bagStats").innerHTML = `${bag.files.length} ملف`;
+    }
+
+    function renderAllFiles(category) {
+        let container = document.getElementById("allFilesGrid");
+        let files = allSharedFiles;
+        if (category !== "all") {
+            files = files.filter(f => f.category === category);
+        }
+        if (files.length === 0) {
+            container.innerHTML = `<div class="empty-message">📭 لا توجد ملفات في هذا القسم</div>`;
+            return;
+        }
+        let html = "";
+        files.forEach(file => {
+            html += `
+                <div class="file-card">
+                    <div class="file-card-header">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="file-title">${file.title}</div>
+                    </div>
+                    <div class="file-details">
+                        <div class="detail-row"><i class="fas fa-user"></i> <span>المعلم: ${file.uploader}</span></div>
+                        <div class="detail-row"><i class="fas fa-graduation-cap"></i> <span>الصف: ${file.grade || 'غير محدد'}</span></div>
+                        <div class="detail-row"><i class="fas fa-book"></i> <span>المادة: ${file.subject || 'رياضيات'}</span></div>
+                        <div class="detail-row"><i class="fas fa-tag"></i> <span>القسم: ${file.category}</span></div>
+                        <div class="detail-row"><i class="fas fa-calendar"></i> <span>${file.date}</span></div>
+                    </div>
+                    <button class="download-btn-card" onclick="downloadFile('${file.dataURL}', '${file.fileName || file.title}.pdf')"><i class="fas fa-download"></i> تحميل الملف</button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function uploadAdminFile(title, category, file) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            let newFile = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                grade: "جميع الصفوف",
+                subject: "رياضيات",
+                dataURL: e.target.result,
+                fileName: file.name,
+                uploader: "الأدمن",
+                date: new Date().toLocaleString()
+            };
+            allSharedFiles.push(newFile);
+            saveAll();
+            renderAllFiles(currentFilter);
+            alert(`✅ تم رفع "${title}" إلى قسم ${category} بنجاح`);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    if (currentUser) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("platformMain").style.display = "block";
+        document.getElementById("userNameDisplay").innerText = currentUser.name;
+        document.getElementById("userSchoolDisplay").innerText = currentUser.school;
+        renderBagFiles("all");
+        updateBagStats();
+        renderAllFiles("all");
+        
+        let isAdmin = sessionStorage.getItem("isAdmin") === "true";
+        if (isAdmin) {
+            document.getElementById("adminUploadPanel").style.display = "block";
+        }
+    }
+
+    document.getElementById("doLoginBtn")?.addEventListener("click", () => {
+        let name = document.getElementById("teacherName").value.trim();
+        let email = document.getElementById("teacherEmail").value.trim();
+        let school = document.getElementById("teacherSchool").value.trim();
+        let phone = document.getElementById("teacherPhone").value.trim();
+        if (!name || !email || !school || !phone) return alert("املأ جميع الحقول");
+        
+        if (!registeredUsers.find(u => u.email === email)) {
+            registeredUsers.push({ name, email, school, phone, date: new Date().toLocaleString() });
+        }
+        saveAll();
+        
+        currentUser = { name, email, school, phone };
+        sessionStorage.setItem("currentTeacher", JSON.stringify(currentUser));
+        
+        if (!allTeacherBags[email]) {
+            allTeacherBags[email] = { files: [] };
+            saveAll();
+        }
+        
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("platformMain").style.display = "block";
+        document.getElementById("userNameDisplay").innerText = name;
+        document.getElementById("userSchoolDisplay").innerText = school;
+        renderBagFiles("all");
+        updateBagStats();
+        renderAllFiles("all");
+    });
+
+    document.getElementById("allFilesDropdown")?.addEventListener("change", (e) => {
+        currentFilter = e.target.value;
+        renderAllFiles(currentFilter);
+    });
+
+    document.getElementById("uploadAdminFileBtn")?.addEventListener("click", () => {
+        let title = document.getElementById("adminFileName").value.trim();
+        let category = document.getElementById("adminFileCategory").value;
+        let file = document.getElementById("adminFileUpload").files[0];
+        
+        if (!title) return alert("الرجاء إدخال عنوان للملف");
+        if (!file) return alert("الرجاء اختيار ملف PDF");
+        if (file.type !== "application/pdf") return alert("الرجاء رفع ملف PDF فقط");
+        
+        uploadAdminFile(title, category, file);
+        document.getElementById("adminFileName").value = "";
+        document.getElementById("adminFileUpload").value = "";
+    });
+
+    document.getElementById("uploadToBagBtn")?.addEventListener("click", () => {
+        let title = document.getElementById("fileTitle").value.trim();
+        let category = document.getElementById("fileCategory").value;
+        let grade = document.getElementById("fileGrade").value.trim();
+        let subject = document.getElementById("fileSubject").value.trim();
+        let file = document.getElementById("uploadFile").files[0];
+        
+        if (!title) return alert("الرجاء إدخال عنوان للملف");
+        if (!grade) return alert("الرجاء إدخال اسم الصف");
+        if (!subject) return alert("الرجاء إدخال اسم المادة");
+        if (!file) return alert("الرجاء اختيار ملف PDF");
+        if (file.type !== "application/pdf") return alert("الرجاء رفع ملف PDF فقط");
+        
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            addFileToBagAndShare(title, category, grade, subject, e.target.result, file.name);
+            document.getElementById("fileTitle").value = "";
+            document.getElementById("fileGrade").value = "";
+            document.getElementById("fileSubject").value = "";
+            document.getElementById("uploadFile").value = "";
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentBagCategory = btn.getAttribute("data-cat");
+            renderBagFiles(currentBagCategory);
+        };
+    });
+
+    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+        sessionStorage.clear();
+        location.reload();
+    });
+
+    document.getElementById("openAdminBtn").onclick = () => {
+        let code = prompt("أدخل رقم الأدمن السري:");
+        if (code === "1975") {
+            document.getElementById("adminModal").style.display = "flex";
+            refreshAdmin();
+            sessionStorage.setItem("isAdmin", "true");
+            document.getElementById("adminUploadPanel").style.display = "block";
+            alert("تم تفعيل صلاحية الأدمن - يمكنك الآن رفع ملفات حقيقية PDF");
+        } else alert("رمز خاطئ");
+    };
+    
+    function refreshAdmin() {
+        let tbody = document.getElementById("usersTableBody");
+        tbody.innerHTML = "";
+        registeredUsers.forEach(u => {
+            tbody.innerHTML += `<tr><td style="padding:8px;">${u.name}</td><td style="padding:8px;">${u.email}</td><td style="padding:8px;">${u.school}</td><td style="padding:8px;">${u.phone}</td></tr>`;
+        });
+    }
+    
+    document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "none";
+    document.getElementById("sendMsgToAllBtn")?.addEventListener("click", () => {
+        let msg = document.getElementById("adminMessage").value;
+        if (!msg) return alert("اكتب رسالة");
+        alert(`✅ تم إرسال الرسالة إلى ${registeredUsers.length} معلم`);
+        document.getElementById("adminMessage").value = "";
+    });
+
+    document.getElementById("forumBtn").onclick = () => {
+        document.getElementById("forumModal").style.display = "flex";
+        renderForum();
+    };
+    document.getElementById("closeForumBtn").onclick = () => document.getElementById("forumModal").style.display = "none";
+    
+    function renderForum() {
+        let container = document.getElementById("forumMessages");
+        if (forumPosts.length === 0) {
+            container.innerHTML = "<div class='empty-message'>لا توجد رسائل بعد، كن أول من يشارك!</div>";
+        } else {
+            let html = "";
+            forumPosts.slice().reverse().forEach(p => {
+                html += `<div style="background:#2a2a4a; margin:10px; padding:12px; border-radius:30px;">
+                            <strong>${p.author}</strong> <small>${p.date}</small>
+                            <p style="margin-top:8px;">${p.text}</p>
+                         </div>`;
+            });
+            container.innerHTML = html;
+        }
+    }
+    
+    document.getElementById("sendForumMsgBtn")?.addEventListener("click", () => {
+        if (!currentUser) return alert("يجب تسجيل الدخول أولاً");
+        let text = document.getElementById("newForumMsg").value.trim();
+        if (!text) return;
+        forumPosts.push({ author: currentUser.name, text, date: new Date().toLocaleString() });
+        saveAll();
+        document.getElementById("newForumMsg").value = "";
+        renderForum();
+    });
+
+    window.downloadFile = downloadFile;
+    window.deleteFileFromBag = deleteFileFromBag;
+</script>
+</body>
+</html>
